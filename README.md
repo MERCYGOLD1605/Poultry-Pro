@@ -17,7 +17,7 @@ Web-based poultry farm management system built from the **PoultryPro Business Re
 - **Egg reconciliation**: `morning + afternoon + evening = good + small + cracked + dirty + rejected`; rejected eggs never inflate available stock.
 - **Weight tracking separation**: Individual bird records and flock sample averages are stored, summarized, and charted separately (`N/A` when absent).
 - **No double counting in Finance**: `Operating Profit = Recognized Revenue - Recorded Expenses`; `Cash Collected` and `Accounts Receivable` are reported separately; linked feed/health expenses enforce unique `(source_type, source_id)`.
-- **Role-Based Access Control (RBAC)**: `admin`, `manager`, and `worker` roles enforced on both API endpoints and UI routes.
+- **Role-Based Access Control (RBAC)**: `admin`, `manager`, and `user` roles enforced on both API endpoints and UI routes. Existing `worker` accounts are migrated to `user` without removing the accounts.
 - **Exports & Backups**: Filterable daily/monthly reports exported to **CSV**, **Excel (.xlsx)**, and **PDF**. Online SQLite backup/restore with integrity checks.
 - **Period Summary Reports**: Executive summaries can be grouped by week, month, or year over a selected date range.
 - **Section Exports**: Each data page exports its complete related records to a multi-sheet Excel workbook.
@@ -81,7 +81,7 @@ npm --prefix frontend run build
 
 ## Environment Configuration
 - Backend: copy `backend/.env.example` to `backend/.env` (set `SECRET_KEY`; SQLite is the default database).
-- Frontend: copy `frontend/.env.example` to `frontend/.env` if backend URL differs.
+- Frontend: copy `frontend/.env.example` to `frontend/.env` if backend URL differs. Optional `VITE_DEMO_ADMIN_USERNAME` / `VITE_DEMO_ADMIN_PASSWORD`, `VITE_DEMO_MANAGER_USERNAME` / `VITE_DEMO_MANAGER_PASSWORD`, and `VITE_DEMO_USER_USERNAME` / `VITE_DEMO_USER_PASSWORD` settings enable the three role-specific buttons to fill credentials and sign in through the normal login endpoint. These values are included in the public browser bundle, so use only restricted demo accounts and remove them before production.
 
 ## PostgreSQL Migration Notes
 1. Install `psycopg[binary]`.

@@ -5,7 +5,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-RoleType = Literal["admin", "manager", "worker"]
+RoleType = Literal["admin", "manager", "user"]
 
 
 class AuthStatusResponse(BaseModel):
@@ -51,7 +51,7 @@ class UserCreate(BaseModel):
     username: str = Field(..., min_length=3, max_length=64, pattern=r"^[a-zA-Z0-9_.-]+$")
     email: EmailStr
     full_name: str = Field(..., min_length=2, max_length=150)
-    role: RoleType = "worker"
+    role: RoleType = "user"
     password: str = Field(..., min_length=8, max_length=128)
     is_active: bool = True
 

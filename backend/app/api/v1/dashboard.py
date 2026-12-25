@@ -21,8 +21,8 @@ def read_dashboard(
     db: Session = Depends(get_db),
 ):
     data = get_dashboard_kpis(db, as_of_date)
-    # Hide financial profit figures from worker accounts if desired while keeping operational dashboard intact
-    if user.role == "worker":
+    # Keep financial figures limited to administrator and manager roles.
+    if user.role == "user":
         data["revenue_this_month"] = 0.0
         data["expenses_this_month"] = 0.0
         data["profit_this_month"] = 0.0

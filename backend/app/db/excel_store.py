@@ -16,6 +16,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
 from app.db.base import Base
+from app.db.role_migration import normalize_legacy_role
 
 
 _lock = RLock()
@@ -121,6 +122,8 @@ def import_database(engine: Engine, excel_path: Path) -> None:
                                 column,
                                 _deserialize(value, column.type),
                             )
+                        if table.name == "users" and "role" in payload:
+                            payload["role"] = normalize_legacy_role(payload["role"])
                         if payload:
                             session.execute(table.insert().values(**payload))
             finally:
@@ -162,9 +165,13 @@ def copy_database(source: Engine, target: Engine) -> None:
         for table in Base.metadata.sorted_tables:
             rows = source_session.execute(table.select()).mappings().all()
             if rows:
+                payloads = [dict(row) for row in rows]
+                if table.name == "users":
+                    for payload in payloads:
+                        payload["role"] = normalize_legacy_role(payload["role"])
                 target_session.execute(
                     table.insert(),
-                    [dict(row) for row in rows],
+                    payloads,
                 )
         target_session.commit()
 

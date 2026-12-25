@@ -21,14 +21,14 @@ from app.db.base import Base, TimestampMixin, utcnow
 class User(Base, TimestampMixin):
     __tablename__ = "users"
     __table_args__ = (
-        CheckConstraint("role IN ('admin', 'manager', 'worker')", name="ck_users_role"),
+        CheckConstraint("role IN ('admin', 'manager', 'user')", name="ck_users_role"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     username: Mapped[str] = mapped_column(String(64), unique=True, nullable=False, index=True)
     email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False, index=True)
     full_name: Mapped[str] = mapped_column(String(150), nullable=False)
-    role: Mapped[str] = mapped_column(String(20), nullable=False, default="worker")
+    role: Mapped[str] = mapped_column(String(20), nullable=False, default="user")
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     last_login_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)

@@ -8,6 +8,7 @@ from typing import Iterable
 from sqlalchemy.orm import Session
 
 from app.models.core import User
+from app.db.role_migration import normalize_legacy_role
 
 
 _lock = RLock()
@@ -67,7 +68,7 @@ def import_users_json(db: Session, json_path: Path) -> int:
             username=str(item["username"]),
             email=str(item["email"]),
             full_name=str(item["full_name"]),
-            role=str(item["role"]),
+            role=normalize_legacy_role(str(item["role"])),
             password_hash=str(item["password_hash"]),
             is_active=bool(item.get("is_active", True)),
         )

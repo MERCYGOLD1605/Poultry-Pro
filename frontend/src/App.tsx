@@ -21,7 +21,7 @@ import { AdminPage } from './pages/AdminPage';
 
 const Protected: React.FC<{
   children: React.ReactNode;
-  roles?: ('admin' | 'manager' | 'worker')[];
+  roles?: ('admin' | 'manager' | 'user')[];
 }> = ({ children, roles }) => {
   const { user, loading } = useAuth();
   if (loading) {

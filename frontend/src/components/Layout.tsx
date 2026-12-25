@@ -29,7 +29,7 @@ interface NavItem {
   to: string;
   label: string;
   icon: React.ReactNode;
-  roles?: ('admin' | 'manager' | 'worker')[];
+  roles?: ('admin' | 'manager' | 'user')[];
 }
 
 const NAV_ITEMS: NavItem[] = [

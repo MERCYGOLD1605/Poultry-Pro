@@ -86,23 +86,23 @@ def setup_and_login(client: TestClient):
     admin_token = r.json()["access_token"]
     admin_headers = {"Authorization": f"Bearer {admin_token}"}
 
-    # Create a worker account and login
+    # Create a standard user account and login
     rw = client.post(
         "/api/v1/admin/users",
         headers=admin_headers,
         json={
-            "username": "worker1",
-            "email": "worker1@example.com",
-            "full_name": "Daily Worker",
-            "role": "worker",
-            "password": "WorkerPassword123!",
+            "username": "user1",
+            "email": "user1@example.com",
+            "full_name": "Daily User",
+            "role": "user",
+            "password": "StandardUserPassword123!",
         },
     )
     assert rw.status_code == 201, rw.text
     rl = client.post(
         "/api/v1/auth/login",
-        json={"username": "worker1", "password": "WorkerPassword123!"},
+        json={"username": "user1", "password": "StandardUserPassword123!"},
     )
     assert rl.status_code == 200, rl.text
-    worker_headers = {"Authorization": f"Bearer {rl.json()['access_token']}"}
-    return admin_headers, worker_headers
+    user_headers = {"Authorization": f"Bearer {rl.json()['access_token']}"}
+    return admin_headers, user_headers

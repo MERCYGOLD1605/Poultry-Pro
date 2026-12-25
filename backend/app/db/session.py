@@ -8,6 +8,7 @@ from pathlib import Path
 
 from app.core.config import get_settings
 from app.db.base import Base
+from app.db.role_migration import migrate_legacy_user_roles
 
 settings = get_settings()
 runtime_excel_engine: Engine | None = None
@@ -80,6 +81,10 @@ def initialize_json_user_storage() -> None:
     with SessionLocal() as db:
         import_users_json(db, users_json_path())
         export_users_json(db, users_json_path())
+
+
+def migrate_user_roles() -> None:
+    migrate_legacy_user_roles(engine)
 
 
 connect_args = (

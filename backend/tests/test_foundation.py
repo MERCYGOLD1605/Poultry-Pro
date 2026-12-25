@@ -54,11 +54,11 @@ def test_zero_initial_data_and_setup_lock(test_env):
     assert d["cash_collected_this_month"] == 0
 
 
-def test_rbac_blocks_worker_from_admin_operations(test_env):
+def test_rbac_blocks_user_from_admin_operations(test_env):
     client, _, _, _ = test_env
     admin_h, worker_h = setup_and_login(client)
 
-    # Acceptance Criterion 7: Worker access is restricted from administrator-only operations
+    # Standard users are restricted from administrator-only operations.
     assert client.get("/api/v1/admin/users", headers=worker_h).status_code == 403
     assert client.put("/api/v1/admin/settings", headers=worker_h, json={"farm_name": "Hijack"}).status_code == 403
     assert client.get("/api/v1/admin/audit-logs", headers=worker_h).status_code == 403
@@ -85,6 +85,37 @@ def test_rbac_blocks_worker_from_admin_operations(test_env):
     assert client.get(f"/api/v1/admin/backups/{filename}", headers=admin_h).status_code == 200
     assert client.get("/api/v1/admin/backups/../../secret.db", headers=admin_h).status_code in (400, 404)
     assert client.get("/api/v1/admin/settings", headers=worker_h).status_code == 200
+
+
+def test_user_role_replaces_worker_role(test_env):
+    client, _, _, _ = test_env
+    admin_headers, _ = setup_and_login(client)
+
+    created = client.post(
+        "/api/v1/admin/users",
+        headers=admin_headers,
+        json={
+            "username": "standard1",
+            "email": "standard1@example.com",
+            "full_name": "Standard User",
+            "password": "UserPassword123!",
+        },
+    )
+    assert created.status_code == 201, created.text
+    assert created.json()["role"] == "user"
+
+    obsolete_role = client.post(
+        "/api/v1/admin/users",
+        headers=admin_headers,
+        json={
+            "username": "obsolete1",
+            "email": "obsolete1@example.com",
+            "full_name": "Obsolete Role",
+            "role": "worker",
+            "password": "UserPassword123!",
+        },
+    )
+    assert obsolete_role.status_code == 422
 
 
 def test_invalid_login_and_logout(test_env):

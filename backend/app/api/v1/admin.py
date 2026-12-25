@@ -40,7 +40,7 @@ def _sqlite_db_path() -> Path:
 
 @router.get("/settings", response_model=FarmSettingsOut)
 def read_settings(
-    user: User = Depends(require_roles("admin", "manager", "worker")),
+    user: User = Depends(require_roles("admin", "manager", "user")),
     db: Session = Depends(get_db),
 ):
     return FarmSettingsOut.model_validate(get_farm_settings(db))

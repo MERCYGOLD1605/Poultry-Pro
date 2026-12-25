@@ -33,7 +33,7 @@ export const AdminPage: React.FC = () => {
     username: '',
     email: '',
     full_name: '',
-    role: 'worker' as 'admin' | 'manager' | 'worker',
+    role: 'user' as 'admin' | 'manager' | 'user',
     password: '',
   });
 
@@ -100,7 +100,7 @@ export const AdminPage: React.FC = () => {
     try {
       await api.post('/admin/users', uForm);
       setUserOpen(false);
-      setUForm({ username: '', email: '', full_name: '', role: 'worker', password: '' });
+      setUForm({ username: '', email: '', full_name: '', role: 'user', password: '' });
       setMsg({ type: 'success', text: 'User account created.' });
       await load();
     } catch (err) {
@@ -402,8 +402,8 @@ export const AdminPage: React.FC = () => {
           <div className="grid grid-cols-2 gap-3">
             <Field label="Username" required><input className={inputCls} value={uForm.username} onChange={(e) => setUForm({ ...uForm, username: e.target.value })} required minLength={3} /></Field>
             <Field label="Role" required>
-              <select className={inputCls} value={uForm.role} onChange={(e) => setUForm({ ...uForm, role: e.target.value as 'admin' | 'manager' | 'worker' })}>
-                <option value="worker">Worker</option>
+              <select className={inputCls} value={uForm.role} onChange={(e) => setUForm({ ...uForm, role: e.target.value as 'admin' | 'manager' | 'user' })}>
+                <option value="user">User</option>
                 <option value="manager">Manager</option>
                 <option value="admin">Admin</option>
               </select>

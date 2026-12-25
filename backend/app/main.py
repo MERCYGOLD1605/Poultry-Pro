@@ -18,6 +18,7 @@ from app import models  # noqa: F401
 async def lifespan(app: FastAPI):
     # Ensure database schema exists (Alembic migrations are also provided for production upgrades)
     db_session.initialize_excel_storage()
+    db_session.migrate_user_roles()
     Base.metadata.create_all(bind=db_session.engine)
     db_session.initialize_json_user_storage()
     yield
